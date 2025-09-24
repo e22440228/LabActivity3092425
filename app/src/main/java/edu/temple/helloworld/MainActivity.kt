@@ -17,10 +17,14 @@ class MainActivity : AppCompatActivity() {
 
         // Initialize with views defined in Layout - the first one is done for you
         displayTextView = findViewById(R.id.displayTextView)
-
+        val enterText = findViewById<EditText>(R.id.nameEditText)
         
         findViewById<Button>(R.id.clickMeButton).setOnClickListener {
-            displayTextView.text = "Hello, ${findViewById<EditText>(R.id.nameEditText).text}"
+            displayTextView.text = if(enterText.text.isEmpty()){
+                "Please enter a name."
+            }else{
+                "Hello, ${enterText.text}"
+            }
         }
 
 
